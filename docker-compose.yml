@@ -20,6 +20,11 @@ services:
       - database
     env_file:
       - .env
+    logging:
+      driver: json-file
+      options:
+        max-size: "100m"
+        max-file: "5"
     volumes:
       - wiki_data:/data/wiki
       - phpbb_data:/data/forum
@@ -40,6 +45,11 @@ services:
       - database
     env_file:
       - .env
+    logging:
+      driver: json-file
+      options:
+        max-size: "100m"
+        max-file: "5"
     volumes:
       - wiki_data:/data/wiki
       - phpbb_data:/data/forum
@@ -81,6 +91,11 @@ services:
   nginx:
     image: jonasal/nginx-certbot
     restart: always
+    logging:
+      driver: json-file
+      options:
+        max-size: "100m"
+        max-file: "5"
     ports:
       - 80:80
       - 443:443
@@ -103,6 +118,11 @@ services:
       context: ./social-games
     env_file:
       - .env
+    logging:
+      driver: json-file
+      options:
+        max-size: "100m"
+        max-file: "5"
     depends_on:
       - database
     volumes:
