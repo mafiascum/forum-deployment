@@ -1,6 +1,11 @@
+limit_conn_zone $server_name zone=wiki_limit:1m;
+
 server {
     listen 443 ssl;
     server_name ${WIKI_FQDN};
+
+    limit_conn wiki_limit 30;
+    limit_conn_status 429;
 
     ssl_certificate /etc/letsencrypt/live/${WIKI_FQDN}/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/${WIKI_FQDN}/privkey.pem;
